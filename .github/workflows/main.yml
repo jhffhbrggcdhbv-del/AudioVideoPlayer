@@ -13,9 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Unzip project
-        run: unzip -q "AudioVideoPlayer (2).zip"
+        run: |
+          ZIP=$(git log --name-only --diff-filter=AM --pretty=format: -- '*.zip' | grep -m1 'zip$')
+          echo "Using: $ZIP"
+          unzip -q "$ZIP"
 
       - uses: actions/setup-java@v4
         with:
