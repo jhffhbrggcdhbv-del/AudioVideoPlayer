@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -q AudioVideoPlayer.zip
+        run: unzip -q "AudioVideoPlayer (2).zip"
 
       - uses: actions/setup-java@v4
         with:
